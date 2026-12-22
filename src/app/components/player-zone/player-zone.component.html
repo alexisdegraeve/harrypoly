@@ -1,0 +1,79 @@
+<section class="zone" [class.zone--compact]="compact()" [class.zone--current]="isCurrent()">
+  <header class="zone__head">
+    <hp-emblem class="zone__emblem" [emblem]="player().emblem" />
+    <h3 class="zone__name">{{ player().name }}</h3>
+    @if (player().isAI) {
+      <span class="zone__badge">IA</span>
+    }
+    <span class="zone__hand">{{ i18n.t('game.handCount', { n: player().hand.length }) }}</span>
+  </header>
+
+  <div class="zone__stats">
+    <span class="stat stat--bank" [title]="i18n.t('game.bank')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" />
+        <path d="M8 4.5 V11.5 M5.8 6 C6.8 5 9.2 5 9.4 6.7 C9.6 8.5 6.2 8 6.2 9.8 C6.4 11.3 8.8 11.2 10 10.2" />
+      </svg>
+      {{ bankTotal() }} G
+    </span>
+    <span class="stat stat--sets" [title]="i18n.t('game.sets')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M8 1.5 L9.8 5.5 L14 6 L10.9 9 L11.8 13.2 L8 11.1 L4.2 13.2 L5.1 9 L2 6 L6.2 5.5 Z" />
+      </svg>
+      {{ completedSets() }}/3
+    </span>
+    @for (house of player().houses; track house.uid) {
+      <span class="stat stat--house" [title]="i18n.groupName(house.group)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M3 13 V7 L8 3 L13 7 V13 Z" />
+          <path d="M6.5 13 V9.5 H9.5 V13" />
+        </svg>
+      </span>
+    }
+  </div>
+
+  <div class="zone__sets">
+    @for (entry of sets(); track entry.group.id) {
+      <div
+        class="set"
+        [class.set--complete]="entry.complete"
+        [style.--set-color]="entry.group.color"
+      >
+        <div class="set__head">
+          <span class="set__name">{{ i18n.groupName(entry.group.id) }}</span>
+          <span class="set__count">{{ entry.cards.length }}/{{ entry.group.size }}</span>
+          @if (entry.complete) {
+            <svg class="set__check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 6.5 L5 9 L10 3" />
+            </svg>
+          }
+        </div>
+        <div class="set__cards">
+          @for (card of entry.cards; track card.uid) {
+            @if (compact()) {
+              <span class="set__pip" [style.background]="entry.group.color"></span>
+            } @else {
+              <hp-card class="set__card" [card]="card" [mini]="true" />
+            }
+          }
+          @for (house of entry.houses; track house.uid) {
+            <span class="set__upgrade" [title]="i18n.groupName(house.group)">
+              {{ house.defId === 'hotel' ? '✦' : '⌂' }}
+            </span>
+          }
+        </div>
+      </div>
+    }
+    @if (!sets().length) {
+      <p class="zone__empty">{{ i18n.t('game.noProperties') }}</p>
+    }
+  </div>
+
+  @if (!compact() && player().bank.length) {
+    <div class="zone__bank">
+      @for (card of player().bank; track card.uid) {
+        <span class="bank-chip">{{ bankValue(card.defId) }} G</span>
+      }
+    </div>
+  }
+</section>

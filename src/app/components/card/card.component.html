@@ -1,0 +1,320 @@
+@if (faceDown()) {
+  <div class="card card--back" aria-hidden="true">
+    <svg class="card__back-pattern" viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M50 14 L82 26 V62 C82 88 68 106 50 116 C32 106 18 88 18 62 V26 Z" />
+      <path d="M50 24 L74 33 V62 C74 82 64 96 50 104 C36 96 26 82 26 62 V33 Z" opacity="0.55" />
+      <circle cx="50" cy="62" r="16" opacity="0.7" />
+      <circle cx="50" cy="62" r="4" fill="currentColor" stroke="none" />
+      <path d="M50 34 L53 42 L61 45 L53 48 L50 56 L47 48 L39 45 L47 42 Z" opacity="0.8" />
+      <path d="M10 10 H90 M10 130 H90" opacity="0.25" />
+    </svg>
+    <span class="card__back-title">{{ i18n.t('card.backTitle') }}</span>
+  </div>
+} @else if (def(); as definition) {
+  <article
+    class="card"
+    [class.card--selected]="selected()"
+    [class.card--mini]="mini()"
+    [class.card--playable]="playable()"
+    [class.card--money]="definition.type === 'money'"
+    [class.card--action]="definition.type === 'action'"
+    [class.card--joker]="definition.type === 'joker'"
+  >
+    <span class="card__band" [style.background]="accent()"></span>
+
+    <header class="card__head">
+      <span class="card__type">{{ i18n.t(typeLabel()) }}</span>
+      @if (definition.type === 'property' && group(); as propertyGroup) {
+        <span class="card__group-dot" [style.background]="propertyGroup.color"></span>
+      }
+    </header>
+
+    <div class="card__art" [style.color]="accent()">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @switch (icon()) {
+          @case ('shop') {
+            <path d="M12 20 V38 H36 V20" />
+            <path d="M9 20 L13 10 H35 L39 20 Z" />
+            <path d="M9 20 C9 23 12 24 14 22 C16 24 19 24 21 22 C23 24 26 24 28 22 C30 24 33 24 35 22 C37 24 39 23 39 20" />
+            <path d="M19 38 V28 H29 V38" />
+            <circle cx="24" cy="24" r="1.4" />
+          }
+          @case ('book') {
+            <path d="M10 14 C15 11 20 11 24 14 C28 11 33 11 38 14 V34 C33 31 28 31 24 34 C20 31 15 31 10 34 Z" />
+            <path d="M24 14 V34" />
+            <path d="M14 18 C17 17 19 17 21 18 M14 23 C17 22 19 22 21 23" opacity="0.7" />
+            <path d="M27 18 C29 17 31 17 34 18 M27 23 C29 22 31 22 34 23" opacity="0.7" />
+          }
+          @case ('village') {
+            <path d="M10 40 H38" />
+            <path d="M14 40 V26 L20 20 L26 26 V40" />
+            <path d="M26 40 V30 L32 24 L38 30 V40" />
+            <path d="M18 40 V34 H22 V40" />
+            <path d="M30 40 V35 H34 V40" />
+            <path d="M20 20 V16 M32 24 V20" />
+          }
+          @case ('sweets') {
+            <circle cx="24" cy="24" r="8" />
+            <path d="M24 16 C20 12 16 12 14 15 C18 17 20 19 21 22" />
+            <path d="M24 16 C28 12 32 12 34 15 C30 17 28 19 27 22" />
+            <path d="M16 24 C11 24 9 27 10 30 C14 29 17 28 20 27" />
+            <path d="M32 24 C37 24 39 27 38 30 C34 29 31 28 28 27" />
+            <path d="M20 20 L28 28 M28 20 L20 28" opacity="0.7" />
+          }
+          @case ('mug') {
+            <path d="M14 16 H32 V30 C32 35 28 38 23 38 C18 38 14 35 14 30 Z" />
+            <path d="M32 20 H36 C39 20 40 22 40 25 C40 28 38 30 35 30 H32" />
+            <path d="M18 38 H30" />
+            <path d="M14 16 C15 18 31 18 32 16" opacity="0.6" />
+            <path d="M19 12 C18 10 20 9 19 7 M24 12 C23 10 25 9 24 7 M29 12 C28 10 30 9 29 7" opacity="0.7" />
+          }
+          @case ('bank') {
+            <path d="M8 18 L24 9 L40 18 Z" />
+            <path d="M12 18 V34 M20 18 V34 M28 18 V34 M36 18 V34" />
+            <path d="M8 38 H40 M10 34 H38" />
+            <circle cx="24" cy="25" r="3" />
+          }
+          @case ('vault') {
+            <rect x="12" y="12" width="24" height="26" rx="3" />
+            <circle cx="24" cy="24" r="7" />
+            <circle cx="24" cy="24" r="2" />
+            <path d="M24 17 V19 M24 29 V31 M17 24 H19 M29 24 H31" />
+            <path d="M14 38 V41 M34 38 V41" />
+          }
+          @case ('forest') {
+            <path d="M14 40 L18 30 L15 30 L20 20 L18 20 L24 8 L30 20 L28 20 L33 30 L30 30 L34 40" />
+            <path d="M24 40 V32" />
+            <path d="M10 40 H38" />
+            <circle cx="14" cy="16" r="1" fill="currentColor" stroke="none" />
+            <circle cx="34" cy="13" r="1" fill="currentColor" stroke="none" />
+            <circle cx="31" cy="21" r="1" fill="currentColor" stroke="none" />
+          }
+          @case ('hoof') {
+            <path d="M16 12 C22 12 26 18 26 24 C26 30 30 32 34 32" />
+            <path d="M12 16 C16 16 18 20 18 24" />
+            <path d="M31 36 C33 34 36 34 38 36 M31 36 L29 30 M31 36 L37 30" />
+            <path d="M14 8 L18 12 M22 6 L24 11 M30 8 L28 12" opacity="0.75" />
+          }
+          @case ('hut') {
+            <path d="M10 38 H38" />
+            <path d="M14 38 V24 L24 14 L34 24 V38" />
+            <path d="M20 38 V30 H28 V38" />
+            <path d="M24 14 V8 L28 10" />
+            <path d="M14 24 L11 26 M34 24 L37 26" opacity="0.6" />
+          }
+          @case ('castle') {
+            <path d="M9 40 H39" />
+            <path d="M11 40 V22 H17 V18 H23 V22 H29 V16 H35 V22 H37 V40" />
+            <path d="M11 22 L14 19 L17 22 M29 16 L32 13 L35 16" />
+            <path d="M21 40 V31 C21 28 27 28 27 31 V40" />
+            <path d="M14 27 H16 M32 27 H34 M32 32 H34" opacity="0.7" />
+          }
+          @case ('hall') {
+            <path d="M10 40 H38" />
+            <path d="M13 40 V20 H35 V40" />
+            <path d="M10 20 L24 8 L38 20" />
+            <path d="M17 25 H21 V31 H17 Z M27 25 H31 V31 H27 Z" />
+            <path d="M22 40 V34 H26 V40" />
+            <path d="M24 8 V4" />
+          }
+          @case ('door') {
+            <path d="M16 40 V10 H32 V40" />
+            <path d="M20 40 V14 H28 V40" />
+            <path d="M26 27 C27 26 27 25 26 24" />
+            <path d="M12 40 H36" />
+            <path d="M24 6 C22 8 22 10 24 12 C26 10 26 8 24 6 Z" opacity="0.75" />
+          }
+          @case ('tower') {
+            <path d="M17 40 V16 H31 V40" />
+            <path d="M15 16 L24 5 L33 16" />
+            <path d="M21 24 H27 M21 30 H27" />
+            <path d="M22 40 V35 C22 32 26 32 26 35 V40" />
+            <path d="M13 40 H35" />
+            <circle cx="24" cy="11" r="1.2" fill="currentColor" stroke="none" />
+          }
+          @case ('ministry') {
+            <path d="M9 40 H39" />
+            <path d="M13 40 V18 H35 V40" />
+            <path d="M17 18 V13 M24 18 V10 M31 18 V13" />
+            <path d="M17 24 V34 M24 24 V34 M31 24 V34" opacity="0.7" />
+            <path d="M24 10 C22 12 22 14 24 16 C26 14 26 12 24 10 Z" />
+          }
+          @case ('arch') {
+            <path d="M12 40 V24 C12 15 36 15 36 24 V40" />
+            <path d="M18 40 V26 C18 21 30 21 30 26 V40" />
+            <path d="M12 30 H36" opacity="0.6" />
+            <circle cx="24" cy="26" r="2" />
+            <path d="M24 24 V20" opacity="0.7" />
+          }
+          @case ('courtroom') {
+            <path d="M10 40 H38" />
+            <path d="M16 40 V26 H32 V40" />
+            <path d="M12 26 L24 18 L36 26" />
+            <circle cx="24" cy="30" r="3" />
+            <path d="M24 33 V36" opacity="0.7" />
+          }
+          @case ('quidditch') {
+            <ellipse cx="24" cy="24" rx="15" ry="7" />
+            <path d="M24 17 V31" />
+            <circle cx="24" cy="24" r="2.2" />
+            <path d="M9 24 H4 M39 24 H44" />
+            <path d="M17 9 L20 17 M31 9 L28 17" opacity="0.7" />
+          }
+          @case ('broom') {
+            <path d="M14 34 L34 14" />
+            <path d="M10 38 L16 32 M12 40 L18 34 M8 36 L14 30" opacity="0.8" />
+            <path d="M31 11 L37 17 L33 21 L27 15 Z" />
+            <path d="M18 26 L22 30" opacity="0.5" />
+          }
+          @case ('flag') {
+            <path d="M16 40 V10" />
+            <path d="M16 11 H36 L30 18 L36 25 H16" />
+            <path d="M10 40 H22" />
+            <circle cx="16" cy="8" r="1.5" />
+          }
+          @case ('burrow') {
+            <path d="M8 38 H40" />
+            <path d="M12 38 V24 L18 18 V38" />
+            <path d="M18 38 V18 L25 12 V38" />
+            <path d="M25 38 V22 L31 17 V38" />
+            <path d="M31 38 V27 L36 23 V38" />
+            <path d="M14 27 H16 M21 22 H23 M28 27 H30" opacity="0.7" />
+            <path d="M35 12 L38 9 M37 15 L41 13" opacity="0.7" />
+          }
+          @case ('mushroom') {
+            <path d="M10 40 H38" />
+            <path d="M14 26 C14 18 34 18 34 26 Z" />
+            <path d="M20 26 V35 C20 37 28 37 28 35 V26" />
+            <circle cx="19" cy="23" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="27" cy="21" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="24" cy="24" r="1" fill="currentColor" stroke="none" />
+            <path d="M10 35 H16 M32 35 H38" opacity="0.5" />
+          }
+          @case ('wild') {
+            <path d="M24 8 L28 19 L40 20 L31 28 L34 40 L24 33 L14 40 L17 28 L8 20 L20 19 Z" />
+            <circle cx="24" cy="24" r="3" fill="currentColor" stroke="none" opacity="0.7" />
+          }
+          @case ('galleon') {
+            <circle cx="24" cy="24" r="13" />
+            <circle cx="24" cy="24" r="9" opacity="0.6" />
+            <path d="M24 16 V32 M19 19 C21 17 27 17 28 20 C29 24 20 24 20 28 C21 31 27 31 29 29" />
+          }
+          @case ('rent') {
+            <path d="M14 10 V38" />
+            <path d="M14 12 H31 L26 18 L31 24 H14" />
+            <circle cx="34" cy="32" r="5" />
+            <path d="M34 29 V35 M32 30.5 H35.5 M32 33.5 H35.5" opacity="0.8" />
+          }
+          @case ('rent-wild') {
+            <path d="M12 10 V38" />
+            <path d="M12 12 H27 L23 18 L27 24 H12" />
+            <path d="M32 12 L34 18 L40 19 L35 23 L36 30 L31 26 L26 30 L27 23 L22 19 L28 18 Z" />
+          }
+          @case ('key') {
+            <circle cx="17" cy="17" r="6" />
+            <path d="M21 21 L36 36" />
+            <path d="M31 31 L35 27" />
+            <path d="M27 27 L31 23" opacity="0.7" />
+            <circle cx="17" cy="17" r="2" opacity="0.7" />
+          }
+          @case ('wand') {
+            <path d="M12 36 L34 14" />
+            <path d="M31 11 L37 17" />
+            <path d="M35 7 L36 10 M40 12 L37 13 M35 16 L32 15" opacity="0.8" />
+            <circle cx="37" cy="10" r="1" fill="currentColor" stroke="none" />
+          }
+          @case ('imperius') {
+            <circle cx="24" cy="22" r="10" />
+            <path d="M24 12 C20 16 20 28 24 32 C28 28 28 16 24 12 Z" opacity="0.7" />
+            <path d="M14 22 H34" opacity="0.6" />
+            <path d="M24 22 C20 18 18 16 16 14 M24 22 C28 18 30 16 32 14 M24 22 C20 26 18 28 16 30 M24 22 C28 26 30 28 32 30" opacity="0.5" />
+            <path d="M12 40 H36" />
+          }
+          @case ('shield') {
+            <path d="M24 6 L38 11 V22 C38 31 32 37 24 41 C16 37 10 31 10 22 V11 Z" />
+            <path d="M24 14 L31 17 V22 C31 27 28 30 24 33 C20 30 17 27 17 22 V17 Z" opacity="0.6" />
+            <path d="M24 19 V27 M21 22 H27" />
+          }
+          @case ('cake') {
+            <path d="M12 40 H36" />
+            <path d="M14 40 V26 C14 24 34 24 34 26 V40" />
+            <path d="M14 31 C18 28 30 28 34 31" opacity="0.7" />
+            <path d="M19 24 V17 M24 24 V14 M29 24 V17" />
+            <path d="M19 14 C18 15 18 16 19 17 C20 16 20 15 19 14 Z" fill="currentColor" stroke="none" />
+            <path d="M24 11 C23 12 23 13 24 14 C25 13 25 12 24 11 Z" fill="currentColor" stroke="none" />
+            <path d="M29 14 C28 15 28 16 29 17 C30 16 30 15 29 14 Z" fill="currentColor" stroke="none" />
+          }
+          @case ('coins') {
+            <ellipse cx="20" cy="16" rx="10" ry="4" />
+            <path d="M10 16 V22 C10 24 30 24 30 22 V16" />
+            <path d="M10 22 V28 C10 30 30 30 30 28 V22" opacity="0.7" />
+            <ellipse cx="30" cy="32" rx="8" ry="3.5" />
+            <path d="M22 32 V36 C22 38 38 38 38 36 V32" opacity="0.7" />
+          }
+          @case ('double') {
+            <path d="M14 14 L24 24 L14 34" />
+            <path d="M26 14 L36 24 L26 34" />
+            <circle cx="24" cy="24" r="2" fill="currentColor" stroke="none" opacity="0.6" />
+          }
+          @case ('cards') {
+            <rect x="10" y="12" width="18" height="26" rx="2" transform="rotate(-8 19 25)" />
+            <rect x="20" y="10" width="18" height="26" rx="2" transform="rotate(7 29 23)" />
+            <path d="M24 20 L26 25 L31 26 L27 29 L28 34 L24 31 L20 34 L21 29 L17 26 L22 25 Z" opacity="0.8" />
+          }
+          @case ('house') {
+            <path d="M10 38 H38" />
+            <path d="M14 38 V24 L24 14 L34 24 V38" />
+            <path d="M20 38 V30 H28 V38" />
+            <path d="M24 14 V9" />
+            <path d="M24 9 C27 7 29 8 30 10 C28 11 26 11 24 9 Z" opacity="0.8" />
+          }
+          @case ('manor') {
+            <path d="M8 40 H40" />
+            <path d="M10 40 V22 L18 15 L26 22 V40" />
+            <path d="M26 40 V18 L34 12 L40 18 V40" />
+            <path d="M15 40 V32 H21 V40" />
+            <path d="M30 28 H35 V33 H30 Z" />
+            <path d="M18 15 V10 M34 12 V8" opacity="0.7" />
+          }
+          @default {
+            <path d="M24 6 L34 10 V22 C34 31 29 37 24 40 C19 37 14 31 14 22 V10 Z" />
+            <circle cx="24" cy="22" r="5" />
+            <path d="M24 17 V27 M19 22 H29" />
+          }
+        }
+      </svg>
+    </div>
+
+    <h3 class="card__name">{{ i18n.cardName(definition) }}</h3>
+
+    @if (definition.type === 'property' && group(); as propertyGroup) {
+      <table class="card__rent" [attr.aria-label]="i18n.t('card.rent')">
+        <tbody>
+          @for (rent of propertyGroup.rent; track $index) {
+            <tr [class.card__rent-row--full]="propertyGroup.size === $index + 1">
+              <td>{{ $index + 1 }}</td>
+              <td>{{ rent }} G</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else if (definition.type === 'action' && definition.description) {
+      <p class="card__desc">{{ i18n.name(definition.description) }}</p>
+    } @else if (definition.type === 'joker') {
+      <div class="card__joker-groups">
+        @if (definition.groups?.length) {
+          @for (groupId of definition.groups; track groupId; let index = $index) {
+            <span class="card__group-chip" [style.background]="jokerGroupColor(index)"></span>
+          }
+        } @else {
+          <span class="card__joker-wild">{{ i18n.t('card.wild') }}</span>
+        }
+      </div>
+    }
+
+    <footer class="card__value">
+      <span class="card__value-medallion">{{ definition.value }}</span>
+      <span class="card__value-unit">G</span>
+    </footer>
+  </article>
+}

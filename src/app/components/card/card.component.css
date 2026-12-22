@@ -1,0 +1,276 @@
+:host {
+  display: block;
+  aspect-ratio: 5 / 7;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 0.45rem 0.35rem;
+  border-radius: 9px;
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.55), transparent 40%),
+    var(--parchment);
+  color: var(--ink);
+  border: 1px solid rgba(30, 34, 43, 0.25);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  user-select: none;
+  transition:
+    transform var(--speed-fast) ease-out,
+    box-shadow var(--speed-fast) ease-out,
+    outline-color var(--speed-fast) ease-out;
+}
+
+.card__band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  font-size: 0.46rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(30, 34, 43, 0.55);
+}
+
+.card__group-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(30, 34, 43, 0.12);
+}
+
+.card__art {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.1rem;
+}
+
+.card__art svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.card__name {
+  font-family: var(--font-title);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  margin: 0.05rem 0;
+  letter-spacing: 0.02em;
+}
+
+.card__rent {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.95rem;
+}
+
+.card__rent td {
+  padding: 0.015rem 0.15rem;
+  border-top: 1px solid rgba(30, 34, 43, 0.12);
+}
+
+.card__rent td:first-child {
+  opacity: 0.65;
+}
+
+.card__rent td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.card__rent tr:last-child td {
+  border-bottom: 1px solid rgba(30, 34, 43, 0.12);
+}
+
+.card__rent-row--full {
+  color: #7c2d36;
+}
+
+.card__desc {
+  margin: 0.1rem 0 0.95rem;
+  font-size: 0.46rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__joker-groups {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.card__group-chip {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 34, 43, 0.25);
+}
+
+.card__joker-wild {
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.card__value {
+  position: absolute;
+  right: 0.32rem;
+  bottom: 0.28rem;
+  display: flex;
+  align-items: center;
+  gap: 0.08rem;
+}
+
+.card__value-medallion {
+  width: 1.18rem;
+  height: 1.18rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, var(--gold-bright), var(--gold-deep));
+  border: 1px solid #6d582c;
+  color: #241d0f;
+  font-size: 0.52rem;
+  font-weight: 700;
+}
+
+.card__value-unit {
+  font-size: 0.48rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* --- États ------------------------------------------------- */
+
+.card--playable {
+  cursor: pointer;
+}
+
+.card--playable:hover {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(200, 164, 93, 0.6);
+}
+
+.card--selected {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 1px;
+  box-shadow: 0 0 20px rgba(227, 196, 127, 0.45);
+}
+
+/* --- Variantes --------------------------------------------- */
+
+.card--money {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(200, 164, 93, 0.22), transparent 60%),
+    linear-gradient(170deg, #f9f4e8, #eadfc8);
+}
+
+.card--action {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(43, 76, 126, 0.12), transparent 62%),
+    linear-gradient(170deg, #f4eee0, #e4d9c3);
+}
+
+.card--joker {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(200, 164, 93, 0.25), transparent 60%),
+    linear-gradient(165deg, #f7f1e3, #e6d9bf);
+}
+
+/* --- Dos de carte ------------------------------------------ */
+
+.card--back {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--gold);
+  background:
+    repeating-linear-gradient(45deg, rgba(200, 164, 93, 0.06) 0 2px, transparent 2px 9px),
+    radial-gradient(circle at 50% 30%, rgba(43, 76, 126, 0.7), transparent 65%),
+    linear-gradient(160deg, #1d2a44, #101624 70%);
+  border: 1px solid rgba(200, 164, 93, 0.5);
+  box-shadow:
+    inset 0 0 0 3px #141923,
+    inset 0 0 0 4px rgba(200, 164, 93, 0.45),
+    var(--shadow-card);
+}
+
+.card__back-pattern {
+  width: 78%;
+  height: 78%;
+  opacity: 0.9;
+}
+
+.card__back-title {
+  position: absolute;
+  bottom: 0.55rem;
+  font-family: var(--font-title);
+  font-size: 0.46rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* --- Version miniature ------------------------------------- */
+
+.card--mini {
+  padding: 0.25rem 0.25rem 0.2rem;
+  border-radius: 5px;
+}
+
+.card--mini .card__band {
+  height: 4px;
+}
+
+.card--mini .card__head {
+  font-size: 0.36rem;
+  margin-top: 0.1rem;
+}
+
+.card--mini .card__name {
+  font-size: 0.46rem;
+  margin: 0;
+}
+
+.card--mini .card__rent,
+.card--mini .card__desc,
+.card--mini .card__joker-groups,
+.card--mini .card__value {
+  display: none;
+}
+
+.card--mini .card__art {
+  padding: 0.05rem;
+}

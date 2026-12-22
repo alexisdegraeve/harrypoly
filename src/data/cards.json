@@ -1,0 +1,114 @@
+{
+  "groups": [
+    {
+      "id": "diagon",
+      "name": { "fr": "Chemin de Traverse", "en": "Diagon Alley" },
+      "color": "#9E4B3B",
+      "size": 2,
+      "rent": [1, 2]
+    },
+    {
+      "id": "hogsmeade",
+      "name": { "fr": "Pré-au-Lard", "en": "Hogsmeade" },
+      "color": "#2E6F73",
+      "size": 3,
+      "rent": [1, 2, 4]
+    },
+    {
+      "id": "gringotts",
+      "name": { "fr": "Banque Gringotts", "en": "Gringotts Bank" },
+      "color": "#C28C38",
+      "size": 2,
+      "rent": [1, 3]
+    },
+    {
+      "id": "forbidden",
+      "name": { "fr": "Forêt Interdite", "en": "Forbidden Forest" },
+      "color": "#2D5E4C",
+      "size": 3,
+      "rent": [1, 3, 5]
+    },
+    {
+      "id": "hogwarts",
+      "name": { "fr": "Poudlard", "en": "Hogwarts" },
+      "color": "#7C2D36",
+      "size": 4,
+      "rent": [2, 4, 7, 10]
+    },
+    {
+      "id": "ministry",
+      "name": { "fr": "Ministère de la Magie", "en": "Ministry of Magic" },
+      "color": "#2B4C7E",
+      "size": 3,
+      "rent": [1, 2, 4]
+    },
+    {
+      "id": "quidditch",
+      "name": { "fr": "Terrain de Quidditch", "en": "Quidditch Pitch" },
+      "color": "#5B3E6B",
+      "size": 3,
+      "rent": [2, 3, 6]
+    },
+    {
+      "id": "burrow",
+      "name": { "fr": "Le Terrier", "en": "The Burrow" },
+      "color": "#4A5568",
+      "size": 2,
+      "rent": [1, 2]
+    }
+  ],
+  "cards": [
+    { "id": "diagon_alley", "type": "property", "group": "diagon", "name": { "fr": "Chemin de Traverse", "en": "Diagon Alley" }, "value": 1, "count": 1, "icon": "shop" },
+    { "id": "flourish_blotts", "type": "property", "group": "diagon", "name": { "fr": "Fleury et Bott", "en": "Flourish & Blotts" }, "value": 1, "count": 1, "icon": "book" },
+    { "id": "hogsmeade", "type": "property", "group": "hogsmeade", "name": { "fr": "Pré-au-Lard", "en": "Hogsmeade" }, "value": 2, "count": 1, "icon": "village" },
+    { "id": "honeydukes", "type": "property", "group": "hogsmeade", "name": { "fr": "Chez Honeydukes", "en": "Honeydukes" }, "value": 1, "count": 1, "icon": "sweets" },
+    { "id": "three_broomsticks", "type": "property", "group": "hogsmeade", "name": { "fr": "Les Trois Balais", "en": "The Three Broomsticks" }, "value": 1, "count": 1, "icon": "mug" },
+    { "id": "gringotts", "type": "property", "group": "gringotts", "name": { "fr": "Banque Gringotts", "en": "Gringotts Bank" }, "value": 2, "count": 1, "icon": "bank" },
+    { "id": "vault", "type": "property", "group": "gringotts", "name": { "fr": "Chambre forte", "en": "Vault" }, "value": 2, "count": 1, "icon": "vault" },
+    { "id": "forbidden_forest", "type": "property", "group": "forbidden", "name": { "fr": "Forêt Interdite", "en": "Forbidden Forest" }, "value": 2, "count": 1, "icon": "forest" },
+    { "id": "centaur_glade", "type": "property", "group": "forbidden", "name": { "fr": "Clairière des centaures", "en": "Centaur Glade" }, "value": 1, "count": 1, "icon": "hoof" },
+    { "id": "hagrid_hut", "type": "property", "group": "forbidden", "name": { "fr": "Hutte de Hagrid", "en": "Hagrid's Hut" }, "value": 1, "count": 1, "icon": "hut" },
+    { "id": "hogwarts_castle", "type": "property", "group": "hogwarts", "name": { "fr": "Poudlard", "en": "Hogwarts" }, "value": 4, "count": 1, "icon": "castle" },
+    { "id": "great_hall", "type": "property", "group": "hogwarts", "name": { "fr": "Grande Salle", "en": "Great Hall" }, "value": 3, "count": 1, "icon": "hall" },
+    { "id": "room_requirement", "type": "property", "group": "hogwarts", "name": { "fr": "Salle sur Demande", "en": "Room of Requirement" }, "value": 2, "count": 1, "icon": "door" },
+    { "id": "astronomy_tower", "type": "property", "group": "hogwarts", "name": { "fr": "Tour d'Astronomie", "en": "Astronomy Tower" }, "value": 2, "count": 1, "icon": "tower" },
+    { "id": "ministry", "type": "property", "group": "ministry", "name": { "fr": "Ministère de la Magie", "en": "Ministry of Magic" }, "value": 3, "count": 1, "icon": "ministry" },
+    { "id": "mysteries", "type": "property", "group": "ministry", "name": { "fr": "Département des Mystères", "en": "Department of Mysteries" }, "value": 2, "count": 1, "icon": "arch" },
+    { "id": "courtroom", "type": "property", "group": "ministry", "name": { "fr": "Salle des audiences", "en": "Courtroom" }, "value": 1, "count": 1, "icon": "courtroom" },
+    { "id": "quidditch_pitch", "type": "property", "group": "quidditch", "name": { "fr": "Terrain de Quidditch", "en": "Quidditch Pitch" }, "value": 3, "count": 1, "icon": "quidditch" },
+    { "id": "locker_room", "type": "property", "group": "quidditch", "name": { "fr": "Vestiaires", "en": "Locker Room" }, "value": 1, "count": 1, "icon": "broom" },
+    { "id": "teachers_stand", "type": "property", "group": "quidditch", "name": { "fr": "Tribune des professeurs", "en": "Teachers' Stand" }, "value": 1, "count": 1, "icon": "flag" },
+    { "id": "burrow", "type": "property", "group": "burrow", "name": { "fr": "Le Terrier", "en": "The Burrow" }, "value": 2, "count": 1, "icon": "burrow" },
+    { "id": "gnome_garden", "type": "property", "group": "burrow", "name": { "fr": "Jardin de gnomes", "en": "Gnome Garden" }, "value": 1, "count": 1, "icon": "mushroom" },
+
+    { "id": "joker_diagon_gringotts", "type": "joker", "groups": ["diagon", "gringotts"], "name": { "fr": "Joker : Traverse & Gringotts", "en": "Wild: Alley & Gringotts" }, "value": 2, "count": 1, "icon": "wild" },
+    { "id": "joker_hogsmeade_burrow", "type": "joker", "groups": ["hogsmeade", "burrow"], "name": { "fr": "Joker : Pré-au-Lard & Terrier", "en": "Wild: Hogsmeade & Burrow" }, "value": 2, "count": 1, "icon": "wild" },
+    { "id": "joker_forbidden_quidditch", "type": "joker", "groups": ["forbidden", "quidditch"], "name": { "fr": "Joker : Forêt & Quidditch", "en": "Wild: Forest & Quidditch" }, "value": 2, "count": 1, "icon": "wild" },
+    { "id": "joker_hogwarts_ministry", "type": "joker", "groups": ["hogwarts", "ministry"], "name": { "fr": "Joker : Poudlard & Ministère", "en": "Wild: Hogwarts & Ministry" }, "value": 2, "count": 1, "icon": "wild" },
+    { "id": "joker_wild", "type": "joker", "name": { "fr": "Joker multicolore", "en": "Multicolor Wild" }, "value": 1, "count": 5, "icon": "wild" },
+
+    { "id": "money_1", "type": "money", "name": { "fr": "1 Gallion", "en": "1 Galleon" }, "value": 1, "count": 5, "icon": "galleon" },
+    { "id": "money_2", "type": "money", "name": { "fr": "2 Gallions", "en": "2 Galleons" }, "value": 2, "count": 3, "icon": "galleon" },
+    { "id": "money_3", "type": "money", "name": { "fr": "3 Gallions", "en": "3 Galleons" }, "value": 3, "count": 4, "icon": "galleon" },
+    { "id": "money_4", "type": "money", "name": { "fr": "4 Gallions", "en": "4 Galleons" }, "value": 4, "count": 3, "icon": "galleon" },
+    { "id": "money_5", "type": "money", "name": { "fr": "5 Gallions", "en": "5 Galleons" }, "value": 5, "count": 4, "icon": "galleon" },
+    { "id": "money_10", "type": "money", "name": { "fr": "10 Gallions", "en": "10 Galleons" }, "value": 10, "count": 1, "icon": "galleon" },
+
+    { "id": "rent_diagon_gringotts", "type": "action", "action": "rent", "groups": ["diagon", "gringotts"], "name": { "fr": "Loyer : Traverse / Gringotts", "en": "Rent: Alley / Gringotts" }, "description": { "fr": "Chaque adversaire paie le loyer d'une de ces deux séries.", "en": "Each opponent pays the rent of one of these two sets." }, "value": 1, "count": 2, "icon": "rent" },
+    { "id": "rent_hogsmeade_burrow", "type": "action", "action": "rent", "groups": ["hogsmeade", "burrow"], "name": { "fr": "Loyer : Pré-au-Lard / Terrier", "en": "Rent: Hogsmeade / Burrow" }, "description": { "fr": "Chaque adversaire paie le loyer d'une de ces deux séries.", "en": "Each opponent pays the rent of one of these two sets." }, "value": 1, "count": 2, "icon": "rent" },
+    { "id": "rent_forbidden_quidditch", "type": "action", "action": "rent", "groups": ["forbidden", "quidditch"], "name": { "fr": "Loyer : Forêt / Quidditch", "en": "Rent: Forest / Quidditch" }, "description": { "fr": "Chaque adversaire paie le loyer d'une de ces deux séries.", "en": "Each opponent pays the rent of one of these two sets." }, "value": 1, "count": 2, "icon": "rent" },
+    { "id": "rent_hogwarts_ministry", "type": "action", "action": "rent", "groups": ["hogwarts", "ministry"], "name": { "fr": "Loyer : Poudlard / Ministère", "en": "Rent: Hogwarts / Ministry" }, "description": { "fr": "Chaque adversaire paie le loyer d'une de ces deux séries.", "en": "Each opponent pays the rent of one of these two sets." }, "value": 1, "count": 2, "icon": "rent" },
+    { "id": "rent_wild", "type": "action", "action": "rent", "name": { "fr": "Loyer universel", "en": "Wild Rent" }, "description": { "fr": "Chaque adversaire paie le loyer d'une série de votre choix.", "en": "Each opponent pays the rent of any set you own." }, "value": 2, "count": 6, "icon": "rent-wild" },
+
+    { "id": "forced_deal", "type": "action", "action": "forced_deal", "name": { "fr": "Alohomora", "en": "Forced Deal" }, "description": { "fr": "Échangez une de vos propriétés contre une propriété adverse (hors série complète).", "en": "Swap one of your properties for an opponent's property (not from a complete set)." }, "value": 2, "count": 5, "icon": "key" },
+    { "id": "sly_deal", "type": "action", "action": "sly_deal", "name": { "fr": "Accio", "en": "Sly Deal" }, "description": { "fr": "Volez une propriété adverse qui ne fait pas partie d'une série complète.", "en": "Steal an opponent's property that is not part of a complete set." }, "value": 2, "count": 6, "icon": "wand" },
+    { "id": "deal_breaker", "type": "action", "action": "deal_breaker", "name": { "fr": "Imperium", "en": "Deal Breaker" }, "description": { "fr": "Volez une série complète à un adversaire.", "en": "Steal a complete set from an opponent." }, "value": 3, "count": 2, "icon": "imperius" },
+    { "id": "protego", "type": "action", "action": "protego", "name": { "fr": "Protego", "en": "Protego" }, "description": { "fr": "Annulez une action ou un loyer joué contre vous.", "en": "Cancel an action or rent played against you." }, "value": 2, "count": 6, "icon": "shield" },
+    { "id": "birthday", "type": "action", "action": "birthday", "name": { "fr": "Anniversaire à Poudlard", "en": "It's My Birthday" }, "description": { "fr": "Chaque adversaire vous paie 2 Gallions.", "en": "Each opponent pays you 2 Galleons." }, "value": 2, "count": 4, "icon": "cake" },
+    { "id": "collect", "type": "action", "action": "collect", "name": { "fr": "Collecte de la Maison", "en": "House Collection" }, "description": { "fr": "Un adversaire de votre choix vous paie 5 Gallions.", "en": "One opponent of your choice pays you 5 Galleons." }, "value": 2, "count": 4, "icon": "coins" },
+    { "id": "double_rent", "type": "action", "action": "double_rent", "name": { "fr": "Double Loyer", "en": "Double the Rent" }, "description": { "fr": "Double le prochain loyer que vous jouez ce tour-ci.", "en": "Doubles the next rent you play this turn." }, "value": 1, "count": 3, "icon": "double" },
+    { "id": "draw2", "type": "action", "action": "draw2", "name": { "fr": "Accès Réserve", "en": "Replenish Vault" }, "description": { "fr": "Piochez 2 cartes supplémentaires.", "en": "Draw 2 extra cards." }, "value": 1, "count": 8, "icon": "cards" },
+    { "id": "house", "type": "action", "action": "house", "rentBonus": 3, "name": { "fr": "Chaumière", "en": "House" }, "description": { "fr": "Ajoute 3 Gallions au loyer d'une série complète.", "en": "Adds 3 Galleons to the rent of a complete set." }, "value": 2, "count": 3, "icon": "house" },
+    { "id": "hotel", "type": "action", "action": "hotel", "rentBonus": 4, "name": { "fr": "Manoir", "en": "Hotel" }, "description": { "fr": "Ajoute 4 Gallions au loyer d'une série complète.", "en": "Adds 4 Galleons to the rent of a complete set." }, "value": 3, "count": 2, "icon": "manor" }
+  ]
+}

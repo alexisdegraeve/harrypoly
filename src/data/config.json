@@ -1,0 +1,11 @@
+{
+  "startingHand": 5,
+  "maxActionsPerTurn": 3,
+  "handLimit": 7,
+  "drawPerTurn": 2,
+  "drawWhenHandEmpty": 5,
+  "winningSets": 3,
+  "aiDelayMs": 700,
+  "minPlayers": 2,
+  "maxPlayers": 4
+}

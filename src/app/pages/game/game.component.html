@@ -1,0 +1,429 @@
+<div class="table">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2 L21 5.5 V12 C21 17.5 17.2 21 12 22.5 C6.8 21 3 17.5 3 12 V5.5 Z" />
+        <path d="M12 7 L15.5 8.5 V12.5 C15.5 15 14 16.8 12 17.5 C10 16.8 8.5 15 8.5 12.5 V8.5 Z" />
+        <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+      </svg>
+      <span>Harrypoly</span>
+    </div>
+
+    <div class="topbar__turn">
+      <span class="topbar__turn-label">{{ i18n.t('game.turn', { n: engine.turnNumber() }) }}</span>
+      <span class="topbar__turn-player">{{ current()?.name }}</span>
+      <div class="pips" [attr.aria-label]="i18n.t('game.actions', { n: engine.actionsLeft(), max: engine.maxActions })">
+        @for (pip of actionPips(); track $index) {
+          <span class="pip" [class.pip--on]="pip"></span>
+        }
+      </div>
+      @if (engine.doubleRent()) {
+        <span class="badge">{{ i18n.t('game.doubleRent') }}</span>
+      }
+    </div>
+
+    <div class="topbar__tools">
+      <button type="button" class="lang-btn" (click)="i18n.toggleLang()" [title]="i18n.t('lang.fr') + ' / ' + i18n.t('lang.en')">
+        {{ i18n.lang() === 'fr' ? 'EN' : 'FR' }}
+      </button>
+      <button type="button" class="hp-btn hp-btn--ghost topbar__end" (click)="endTurn()" [disabled]="!canInteract()">
+        {{ i18n.t('game.endTurn') }}
+      </button>
+    </div>
+  </header>
+
+  <section class="opponents" [attr.aria-label]="i18n.t('game.opponents')">
+    @for (opponent of opponents(); track opponent.id) {
+      <hp-player-zone class="opponents__zone" [player]="opponent" [compact]="true" />
+    }
+  </section>
+
+  <section class="center">
+    <div class="piles">
+      <div class="pile">
+        <hp-card class="pile__card" [card]="deckBack" [faceDown]="true" />
+        <span class="pile__label">{{ i18n.t('game.deck') }} · {{ engine.deckCount() }}</span>
+      </div>
+      <div class="pile">
+        @if (topDiscard(); as card) {
+          <hp-card class="pile__card" [card]="card" />
+        } @else {
+          <div class="pile__empty" aria-hidden="true"></div>
+        }
+        <span class="pile__label">{{ i18n.t('game.discard') }} · {{ engine.discardPile().length }}</span>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="status__head">
+        @if (current(); as player) {
+          @if (player.isAI) {
+            <span class="status__thinking">{{ i18n.t('game.aiThinking', { name: player.name }) }}</span>
+          } @else {
+            <span class="status__yours">{{ i18n.t('game.yourTurn') }}</span>
+          }
+        }
+      </div>
+      <ol class="journal" [attr.aria-label]="i18n.t('game.log')">
+        @for (entry of recentLog(); track $index) {
+          <li class="journal__entry">{{ i18n.formatLog(entry) }}</li>
+        }
+      </ol>
+    </div>
+
+    <div class="action-panel">
+      @if (selectedCard(); as card) {
+        @if (selectedDef(); as def) {
+          <div class="action-panel__selected">
+            <div class="action-panel__titles">
+              <span class="action-panel__name">{{ i18n.cardName(def) }}</span>
+              <span class="action-panel__type">
+                {{ i18n.t(def.type === 'money' ? 'card.money' : def.type === 'action' ? 'card.action' : def.type === 'joker' ? 'card.joker' : 'card.property') }}
+              </span>
+            </div>
+            <button type="button" class="action-panel__clear" (click)="clearSelection()" [attr.aria-label]="i18n.t('common.close')">×</button>
+          </div>
+          <div class="action-panel__buttons">
+            <button type="button" class="hp-btn hp-btn--ghost" (click)="playBank()" [disabled]="engine.actionsLeft() <= 0">
+              {{ i18n.t('game.playBank') }}
+            </button>
+            @if (selectedIsProperty()) {
+              <button type="button" class="hp-btn hp-btn--ghost" (click)="playProperty()" [disabled]="engine.actionsLeft() <= 0">
+                {{ i18n.t('game.playProperty') }}
+              </button>
+            }
+            @if (selectedIsAction()) {
+              <button type="button" class="hp-btn hp-btn--gold" (click)="castSpell()" [disabled]="engine.actionsLeft() <= 0">
+                {{ i18n.t('game.castSpell') }}
+              </button>
+            }
+          </div>
+        }
+      } @else {
+        <p class="action-panel__hint">{{ i18n.t('game.selectCard') }}</p>
+        <p class="action-panel__sub">{{ i18n.t('game.actions', { n: engine.actionsLeft(), max: engine.maxActions }) }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="bottom__zone">
+      @if (current(); as player) {
+        <hp-player-zone [player]="player" [isCurrent]="true" />
+      }
+    </div>
+
+    <div class="hand" [attr.aria-label]="i18n.t('game.hand')">
+      @for (card of hand(); track card.uid) {
+        <button
+          type="button"
+          class="hand__slot"
+          [class.hand__slot--selected]="selectedUid() === card.uid"
+          (click)="selectCard(card.uid)"
+          [attr.aria-pressed]="selectedUid() === card.uid"
+          [attr.aria-label]="i18n.cardName(card.defId)"
+        >
+          <hp-card
+            class="hand__card"
+            [card]="card"
+            [playable]="canInteract()"
+            [selected]="selectedUid() === card.uid"
+          />
+        </button>
+      }
+    </div>
+  </section>
+</div>
+
+@if (engine.lastError(); as error) {
+  <div class="toast" role="status">{{ i18n.t(error) }}</div>
+}
+
+<!-- ================= Modale : joker de propriété ================= -->
+@if (jokerPrompt(); as prompt) {
+  <hp-modal-action
+    [title]="i18n.t('modal.jokerTitle')"
+    [subtitle]="i18n.t('modal.jokerText')"
+    (close)="closeJoker()"
+  >
+    <div class="choice-grid">
+      @for (groupId of prompt.groups; track groupId) {
+        <button type="button" class="choice" [style.--choice-color]="groupColor(groupId)" (click)="chooseJokerGroup(groupId)">
+          <span class="choice__dot"></span>
+          <span class="choice__label">{{ i18n.groupName(groupId) }}</span>
+          <span class="choice__meta">{{ engine.group(groupId)?.size }} {{ i18n.t('common.cards') }}</span>
+        </button>
+      }
+    </div>
+    <button modalFooter type="button" class="hp-btn hp-btn--ghost" (click)="closeJoker()">{{ i18n.t('common.cancel') }}</button>
+  </hp-modal-action>
+}
+
+<!-- ================= Modale : assistant de sort ================= -->
+@if (actionDraft(); as draft) {
+  @if (draftDef(); as def) {
+    <hp-modal-action
+      [title]="i18n.cardName(def)"
+      [subtitle]="i18n.name(def.description)"
+      (close)="closeDraft()"
+    >
+      @if (draft.action === 'rent') {
+        <p class="modal-hint">{{ i18n.t('modal.chooseRentGroup') }}</p>
+        @if (rentGroups().length) {
+          <div class="choice-grid">
+            @for (groupId of rentGroups(); track groupId) {
+              <button type="button" class="choice" [style.--choice-color]="groupColor(groupId)" (click)="chooseGroup(groupId)">
+                <span class="choice__dot"></span>
+                <span class="choice__label">{{ i18n.groupName(groupId) }}</span>
+                @if (current(); as me) {
+                  <span class="choice__meta">{{ i18n.t('modal.rentAmount', { amount: engine.rentFor(me, groupId) * (engine.doubleRent() ? 2 : 1) }) }}</span>
+                }
+              </button>
+            }
+          </div>
+        } @else {
+          <p class="modal-empty">{{ i18n.t('modal.noOption') }}</p>
+        }
+      }
+
+      @if (draft.action === 'house' || draft.action === 'hotel') {
+        <p class="modal-hint">{{ i18n.t(draft.action === 'house' ? 'modal.chooseHouseSet' : 'modal.chooseHotelSet') }}</p>
+        @if (upgradeGroups().length) {
+          <div class="choice-grid">
+            @for (groupId of upgradeGroups(); track groupId) {
+              <button type="button" class="choice" [style.--choice-color]="groupColor(groupId)" (click)="chooseGroup(groupId)">
+                <span class="choice__dot"></span>
+                <span class="choice__label">{{ i18n.groupName(groupId) }}</span>
+                <span class="choice__meta">{{ i18n.t('game.completeSet') }}</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <p class="modal-empty">{{ i18n.t('modal.noOption') }}</p>
+        }
+      }
+
+      @if (draft.step === 'target') {
+        <p class="modal-hint">{{ i18n.t('modal.chooseTarget') }}</p>
+        <div class="choice-grid">
+          @for (player of engine.players(); track player.id) {
+            @if (player.id !== current()?.id) {
+              <button type="button" class="choice choice--player" (click)="chooseTarget(player.id)">
+                <hp-emblem [emblem]="player.emblem" />
+                <span class="choice__label">{{ player.name }}</span>
+                <span class="choice__meta">{{ engine.completedSetCount(player) }}/3 · {{ engine.bankTotal(player) }} G</span>
+              </button>
+            }
+          }
+        </div>
+      }
+
+      @if (draft.action === 'sly_deal' && draft.step === 'targetProperty') {
+        @if (draftTarget(); as target) {
+          <p class="modal-hint">{{ i18n.t('modal.chooseProperty') }}</p>
+          <div class="choice-grid">
+            @for (prop of target.properties; track prop.uid) {
+              @if (!engine.isGroupComplete(target, prop.group)) {
+                <button type="button" class="choice" [style.--choice-color]="groupColor(prop.group)" (click)="chooseTargetProperty(prop.uid)">
+                  <span class="choice__dot"></span>
+                  <span class="choice__label">{{ i18n.cardName(prop.defId) }}</span>
+                  <span class="choice__meta">{{ i18n.groupName(prop.group) }}</span>
+                </button>
+              }
+            }
+          </div>
+        }
+      }
+
+      @if (draft.action === 'forced_deal' && draft.step === 'ownProperty') {
+        @if (current(); as me) {
+          <p class="modal-hint">{{ i18n.t('modal.chooseOwnProperty') }}</p>
+          <div class="choice-grid">
+            @for (prop of me.properties; track prop.uid) {
+              @if (!engine.isGroupComplete(me, prop.group)) {
+                <button type="button" class="choice" [style.--choice-color]="groupColor(prop.group)" (click)="chooseOwnProperty(prop.uid)">
+                  <span class="choice__dot"></span>
+                  <span class="choice__label">{{ i18n.cardName(prop.defId) }}</span>
+                  <span class="choice__meta">{{ i18n.groupName(prop.group) }}</span>
+                </button>
+              }
+            }
+          </div>
+        }
+      }
+
+      @if (draft.action === 'forced_deal' && draft.step === 'targetProperty') {
+        @if (draftTarget(); as target) {
+          <p class="modal-hint">{{ i18n.t('modal.chooseProperty') }}</p>
+          <div class="choice-grid">
+            @for (prop of target.properties; track prop.uid) {
+              @if (!engine.isGroupComplete(target, prop.group)) {
+                <button type="button" class="choice" [style.--choice-color]="groupColor(prop.group)" (click)="chooseTargetProperty(prop.uid)">
+                  <span class="choice__dot"></span>
+                  <span class="choice__label">{{ i18n.cardName(prop.defId) }}</span>
+                  <span class="choice__meta">{{ i18n.groupName(prop.group) }}</span>
+                </button>
+              }
+            }
+          </div>
+        }
+      }
+
+      @if (draft.action === 'deal_breaker' && draft.step === 'group') {
+        @if (draftTarget(); as target) {
+          <p class="modal-hint">{{ i18n.t('modal.chooseSet') }}</p>
+          <div class="choice-grid">
+            @for (group of propertyGroups; track group.id) {
+              @if (engine.isGroupComplete(target, group.id)) {
+                <button type="button" class="choice" [style.--choice-color]="group.color" (click)="chooseGroup(group.id)">
+                  <span class="choice__dot"></span>
+                  <span class="choice__label">{{ i18n.groupName(group.id) }}</span>
+                  <span class="choice__meta">{{ engine.groupCount(target, group.id) }}/{{ group.size }}</span>
+                </button>
+              }
+            }
+          </div>
+        }
+      }
+
+      <button modalFooter type="button" class="hp-btn hp-btn--ghost" (click)="closeDraft()">{{ i18n.t('common.cancel') }}</button>
+    </hp-modal-action>
+  }
+}
+
+<!-- ================= Modale : paiement ================= -->
+@if (payment(); as prompt) {
+  <hp-modal-action
+    [title]="i18n.t('modal.paymentTitle')"
+    [subtitle]="i18n.t('modal.paymentDue', { name: payer()?.name ?? '', amount: prompt.amount }) + ' ' + i18n.t('modal.paymentTo', { name: creditor()?.name ?? '' })"
+    [dismissible]="false"
+  >
+    <p class="modal-hint">{{ i18n.t('modal.paymentSelect') }}</p>
+    <div class="payment-grid">
+      @for (asset of paymentAssets(); track asset.uid) {
+        <button
+          type="button"
+          class="payment-card"
+          [class.payment-card--selected]="isPaymentSelected(asset.uid)"
+          [style.--choice-color]="assetColor(asset)"
+          (click)="togglePaymentAsset(asset.uid)"
+        >
+          <span class="payment-card__kind">
+            @if (asset.kind === 'bank') {
+              {{ i18n.t('game.bank') }}
+            } @else if (asset.group) {
+              {{ i18n.groupName(asset.group) }}
+            }
+          </span>
+          <span class="payment-card__name">{{ assetName(asset) }}</span>
+          <span class="payment-card__value">{{ asset.value }} G</span>
+        </button>
+      }
+    </div>
+    <div class="payment-summary">
+      <span class="payment-summary__total">{{ i18n.t('modal.paymentTotal', { total: paymentTotal(), amount: prompt.amount }) }}</span>
+      <span class="payment-summary__note">{{ i18n.t('modal.paymentNoChange') }}</span>
+      @if (paymentAvailable() < paymentAmount()) {
+        <span class="payment-summary__warn">{{ i18n.t('modal.paymentInsufficient') }}</span>
+      }
+    </div>
+    <button modalFooter type="button" class="hp-btn hp-btn--gold" [disabled]="!canConfirmPayment()" (click)="confirmPayment()">
+      {{ i18n.t('modal.paymentConfirm') }}
+    </button>
+  </hp-modal-action>
+}
+
+<!-- ================= Modale : Protego ================= -->
+@if (protego(); as prompt) {
+  <hp-modal-action [title]="i18n.t('modal.protegoTitle')" [dismissible]="false">
+    <div class="protego">
+      <span class="protego__emblem">
+        @if (protegoTarget(); as target) {
+          <hp-emblem [emblem]="target.emblem" />
+        }
+      </span>
+      <p class="protego__text">
+        {{ i18n.t('modal.protegoText', { name: protegoTarget()?.name ?? '', reason: protegoReason() }) }}
+      </p>
+      @if (prompt.amount !== null) {
+        <span class="protego__amount">{{ prompt.amount }} G</span>
+      }
+    </div>
+    <button modalFooter type="button" class="hp-btn hp-btn--ghost" (click)="answerProtego(false)">{{ i18n.t('modal.protegoDecline') }}</button>
+    <button modalFooter type="button" class="hp-btn hp-btn--gold" (click)="answerProtego(true)">{{ i18n.t('modal.protegoUse') }}</button>
+  </hp-modal-action>
+}
+
+<!-- ================= Modale : défausse ================= -->
+@if (engine.mustDiscard()) {
+  <hp-modal-action
+    [title]="i18n.t('modal.discardTitle')"
+    [subtitle]="i18n.t('modal.discardText', { n: discardNeeded() })"
+    [dismissible]="false"
+    [wide]="true"
+  >
+    <div class="discard-grid">
+      @for (card of hand(); track card.uid) {
+        <button
+          type="button"
+          class="discard-slot"
+          [class.discard-slot--selected]="isDiscardSelected(card.uid)"
+          [disabled]="!isDiscardSelected(card.uid) && discardValid().length >= discardNeeded()"
+          (click)="toggleDiscard(card.uid)"
+        >
+          <hp-card [card]="card" [mini]="true" [selected]="isDiscardSelected(card.uid)" />
+        </button>
+      }
+    </div>
+    <p class="discard-summary">
+      {{ i18n.t('modal.discardSelected', { n: discardValid().length }) }} / {{ discardNeeded() }}
+    </p>
+    <button modalFooter type="button" class="hp-btn hp-btn--gold" [disabled]="!canConfirmDiscard()" (click)="confirmDiscard()">
+      {{ i18n.t('modal.discardConfirm') }}
+    </button>
+  </hp-modal-action>
+}
+
+<!-- ================= Transition Pass & Play ================= -->
+@if (transitionVisible()) {
+  <div class="pass" role="dialog" aria-modal="true">
+    <div class="pass__card">
+      @if (current(); as player) {
+        <hp-emblem class="pass__emblem" [emblem]="player.emblem" />
+        <h2 class="pass__title">{{ i18n.t('game.passTitle', { name: player.name }) }}</h2>
+        <p class="pass__text">{{ i18n.t('game.passText') }}</p>
+        <p class="pass__hint">{{ i18n.t('game.passHint') }}</p>
+        <button type="button" class="hp-btn hp-btn--gold" (click)="confirmTransition()">{{ i18n.t('common.ready') }}</button>
+      }
+    </div>
+  </div>
+}
+
+<!-- ================= Fin de partie ================= -->
+@if (engine.phase() === 'won') {
+  <div class="game-over" role="dialog" aria-modal="true">
+    <div class="game-over__card">
+      @if (!defeat()) {
+        <svg class="game-over__sparks" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M40 30 L43 38 L51 41 L43 44 L40 52 L37 44 L29 41 L37 38 Z" class="spark spark--1" />
+          <path d="M160 24 L162 30 L168 32 L162 34 L160 40 L158 34 L152 32 L158 30 Z" class="spark spark--2" />
+          <path d="M30 82 L32 88 L38 90 L32 92 L30 98 L28 92 L22 90 L28 88 Z" class="spark spark--3" />
+          <path d="M168 76 L170 82 L176 84 L170 86 L168 92 L166 86 L160 84 L166 82 Z" class="spark spark--4" />
+          <path d="M100 12 L102 18 L108 20 L102 22 L100 28 L98 22 L92 20 L98 18 Z" class="spark spark--2" />
+          <circle cx="70" cy="60" r="1.6" class="spark spark--3" fill="currentColor" stroke="none" />
+          <circle cx="130" cy="66" r="1.6" class="spark spark--1" fill="currentColor" stroke="none" />
+          <circle cx="100" cy="96" r="1.6" class="spark spark--4" fill="currentColor" stroke="none" />
+        </svg>
+      }
+
+      @if (winner(); as champion) {
+        <hp-emblem class="game-over__emblem" [emblem]="champion.emblem" />
+        <h2 class="game-over__title">{{ i18n.t(defeat() ? 'game.gameOver' : 'game.winnerTitle') }}</h2>
+        <p class="game-over__text">
+          {{ defeat() ? i18n.t('game.youLose') : i18n.t('game.winner', { name: champion.name }) }}
+        </p>
+      }
+      <button type="button" class="hp-btn hp-btn--gold" (click)="replay()">{{ i18n.t('common.replay') }}</button>
+    </div>
+  </div>
+}

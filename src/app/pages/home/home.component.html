@@ -1,0 +1,137 @@
+<div class="home">
+  <header class="home__top">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 2 L28 6.5 V16 C28 23.5 22.5 28.5 16 30 C9.5 28.5 4 23.5 4 16 V6.5 Z" />
+        <path d="M16 8 L21 10 V15.5 C21 19.3 18.8 21.8 16 22.8 C13.2 21.8 11 19.3 11 15.5 V10 Z" />
+        <path d="M16 11 V19" />
+        <path d="M13.5 13.5 H18.5" />
+      </svg>
+      <span class="brand__name">{{ i18n.t('app.title') }}</span>
+    </div>
+    <div class="lang-switch" role="group" [attr.aria-label]="'Langue / Language'">
+      <button type="button" [class.is-active]="i18n.lang() === 'fr'" (click)="i18n.setLang('fr')">FR</button>
+      <span class="lang-switch__sep">·</span>
+      <button type="button" [class.is-active]="i18n.lang() === 'en'" (click)="i18n.setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <main class="home__main">
+    <section class="hero">
+      <div class="hero__crest" aria-hidden="true">
+        <svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 4 L112 22 V64 C112 100 90 124 60 136 C30 124 8 100 8 64 V22 Z" />
+          <path d="M60 16 L100 30 V64 C100 92 83 112 60 122 C37 112 20 92 20 64 V30 Z" opacity="0.55" />
+          <circle cx="60" cy="64" r="26" opacity="0.8" />
+          <path d="M60 40 L60 88 M36 64 L84 64" opacity="0.5" />
+          <circle cx="60" cy="64" r="8" fill="currentColor" stroke="none" opacity="0.9" />
+          <path d="M60 24 L64 36 L76 40 L64 44 L60 56 L56 44 L44 40 L56 36 Z" opacity="0.9" />
+          <path d="M28 100 L34 94 M92 100 L86 94" opacity="0.6" />
+        </svg>
+      </div>
+      <h1 class="hero__title">{{ i18n.t('app.title') }}</h1>
+      <p class="hero__tagline">{{ i18n.t('app.tagline') }}</p>
+      <p class="hero__subtitle">{{ i18n.t('app.subtitle') }}</p>
+    </section>
+
+    <section class="setup">
+      <h2 class="setup__title">{{ i18n.t('home.modeTitle') }}</h2>
+
+      <div class="modes">
+        <button
+          type="button"
+          class="mode"
+          [class.mode--active]="mode() === 'local'"
+          (click)="setMode('local')"
+        >
+          <svg class="mode__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="9" r="2.4" />
+            <circle cx="16" cy="9" r="2.4" />
+            <path d="M3.5 18 C3.5 15 5.5 13.5 8 13.5 C10.5 13.5 12.5 15 12.5 18" />
+            <path d="M11.5 18 C11.5 15 13.5 13.5 16 13.5 C18.5 13.5 20.5 15 20.5 18" />
+          </svg>
+          <span class="mode__label">{{ i18n.t('home.local') }}</span>
+          <span class="mode__desc">{{ i18n.t('home.localDesc') }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="mode"
+          [class.mode--active]="mode() === 'solo'"
+          (click)="setMode('solo')"
+        >
+          <svg class="mode__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8.5" cy="8" r="2.6" />
+            <path d="M3.5 19 C3.5 15.5 5.7 13.5 8.5 13.5 C11.3 13.5 13.5 15.5 13.5 19" />
+            <rect x="15" y="9" width="5.5" height="5" rx="1" />
+            <path d="M16.5 9 V7.5 M19 9 V7.5 M17.75 14 V16 M17.75 5.5 V7.5" />
+            <path d="M15 16 H20.5" opacity="0.6" />
+          </svg>
+          <span class="mode__label">{{ i18n.t('home.solo') }}</span>
+          <span class="mode__desc">{{ i18n.t('home.soloDesc') }}</span>
+        </button>
+      </div>
+
+      <div class="players-head">
+        <h2 class="setup__title">{{ i18n.t('home.playersTitle') }}</h2>
+        <span class="players-head__count">{{ i18n.t('home.playersCount', { n: players().length }) }}</span>
+      </div>
+
+      <ul class="players">
+        @for (player of players(); track player.key; let index = $index) {
+          <li class="player-row">
+            <span class="player-row__index">{{ index + 1 }}</span>
+            <span class="player-row__emblem">
+              <hp-emblem [emblem]="player.emblem" />
+            </span>
+            <input
+              class="player-row__name"
+              type="text"
+              maxlength="18"
+              [value]="player.name"
+              (input)="setName(player.key, $event)"
+              [placeholder]="i18n.t('home.namePlaceholder')"
+              [attr.aria-label]="i18n.t('home.playerLabel', { n: index + 1 })"
+            />
+            <span class="player-row__role">{{ player.isAI ? i18n.t('common.ai') : i18n.t('common.human') }}</span>
+            <select
+              class="player-row__emblem-select"
+              [value]="player.emblem"
+              (change)="setEmblem(player.key, $event)"
+              [attr.aria-label]="i18n.t('home.emblem')"
+            >
+              @for (emblem of emblems; track emblem) {
+                <option [value]="emblem" [selected]="emblem === player.emblem">{{ i18n.t('emblem.' + emblem) }}</option>
+              }
+            </select>
+            @if (canRemove()) {
+              <button
+                type="button"
+                class="player-row__remove"
+                (click)="removePlayer(player.key)"
+                [attr.aria-label]="i18n.t('home.removePlayer')"
+                [title]="i18n.t('home.removePlayer')"
+              >×</button>
+            }
+          </li>
+        }
+      </ul>
+
+      @if (canAdd()) {
+        <button type="button" class="add-player" (click)="addPlayer()">
+          <span aria-hidden="true">＋</span> {{ i18n.t('home.addPlayer') }}
+        </button>
+      }
+
+      <div class="setup__actions">
+        <button type="button" class="start-btn hp-btn hp-btn--gold" (click)="start()">
+          {{ i18n.t('home.start') }}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12 H19 M13 6 L19 12 L13 18" />
+          </svg>
+        </button>
+        <p class="setup__footer">{{ i18n.t('home.footer') }}</p>
+      </div>
+    </section>
+  </main>
+</div>

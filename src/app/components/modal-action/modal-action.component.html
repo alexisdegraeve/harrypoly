@@ -1,0 +1,36 @@
+<div class="backdrop" (click)="onBackdrop()">
+  <section
+    class="modal"
+    [class.modal--wide]="wide()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title()"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="modal__head">
+      <div class="modal__titles">
+        <h2 class="modal__title">{{ title() }}</h2>
+        @if (subtitle()) {
+          <p class="modal__subtitle">{{ subtitle() }}</p>
+        }
+      </div>
+      @if (dismissible()) {
+        <button
+          type="button"
+          class="modal__close"
+          (click)="close.emit()"
+          [attr.aria-label]="i18n.t('common.close')"
+          [title]="i18n.t('common.close')"
+        >×</button>
+      }
+    </header>
+
+    <div class="modal__body">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="modal__foot">
+      <ng-content select="[modalFooter]"></ng-content>
+    </footer>
+  </section>
+</div>
